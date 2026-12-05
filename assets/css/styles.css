@@ -1,0 +1,162 @@
+/* Red Panda Lovers - theme and custom components */
+:root {
+  --panda: #c1440e;
+  --panda-dark: #9a3409;
+  --panda-soft: #fbe6dc;
+  --bamboo: #5b8c3a;
+  --bs-link-color: var(--panda-dark);
+  --bs-link-hover-color: var(--panda);
+  --bs-link-color-rgb: 154, 52, 9;
+  --bs-link-hover-color-rgb: 193, 68, 14;
+}
+
+[data-bs-theme="dark"] {
+  --panda: #ee7a45;
+  --panda-dark: #f08a58;
+  --panda-soft: #3a2118;
+  --bamboo: #8cc063;
+  --bs-link-color: #f4a07a;
+  --bs-link-hover-color: #f8b896;
+  --bs-link-color-rgb: 244, 160, 122;
+  --bs-link-hover-color-rgb: 248, 184, 150;
+}
+
+html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
+
+.text-panda { color: var(--panda) !important; }
+.bg-panda { background-color: var(--panda) !important; }
+
+.btn-panda {
+  --bs-btn-color: #fff;
+  --bs-btn-bg: #b03d0c;
+  --bs-btn-border-color: #b03d0c;
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #8f3109;
+  --bs-btn-hover-border-color: #8f3109;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #7b2a08;
+  --bs-btn-active-border-color: #7b2a08;
+  --bs-btn-disabled-bg: #b03d0c;
+  --bs-btn-disabled-border-color: #b03d0c;
+  --bs-btn-focus-shadow-rgb: 193, 68, 14;
+}
+
+.btn-outline-panda {
+  --bs-btn-color: var(--panda-dark);
+  --bs-btn-border-color: var(--panda);
+  --bs-btn-hover-color: #fff;
+  --bs-btn-hover-bg: #b03d0c;
+  --bs-btn-hover-border-color: #b03d0c;
+  --bs-btn-active-color: #fff;
+  --bs-btn-active-bg: #b03d0c;
+  --bs-btn-active-border-color: #b03d0c;
+  --bs-btn-focus-shadow-rgb: 193, 68, 14;
+}
+
+.section-title {
+  font-weight: 800;
+  margin-bottom: 1.25rem;
+  position: relative;
+  padding-bottom: .5rem;
+}
+.section-title::after {
+  content: "";
+  display: block;
+  width: 3.5rem;
+  height: .25rem;
+  border-radius: 1rem;
+  background: var(--panda);
+  position: absolute;
+  left: 0;
+  bottom: 0;
+}
+
+.nav-link.active { font-weight: 700; color: var(--panda) !important; }
+
+/* Hero */
+.hero-carousel .hero-img {
+  height: min(80vh, 640px);
+  min-height: 320px;
+  object-fit: cover;
+}
+.hero-carousel .carousel-item::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background: linear-gradient(to top, rgba(0, 0, 0, .65), rgba(0, 0, 0, .1) 60%);
+  pointer-events: none;
+}
+.hero-caption { z-index: 2; bottom: 3rem; text-shadow: 0 2px 8px rgba(0, 0, 0, .6); }
+
+/* About */
+.stat-card { background: var(--panda-soft); border: 1px solid rgba(193, 68, 14, .25); }
+.stat-number { font-size: 1.9rem; font-weight: 800; color: var(--panda); font-variant-numeric: tabular-nums; }
+.term { cursor: help; border-bottom: 2px dotted var(--panda); }
+.term-btn { text-decoration: underline dotted; cursor: pointer; }
+
+/* Gallery */
+.gallery-item.d-none { display: none !important; }
+.gallery-card { overflow: hidden; border: 0; }
+.gallery-media { position: relative; overflow: hidden; aspect-ratio: 4 / 3; background: var(--panda-soft); }
+.gallery-open {
+  display: block;
+  width: 100%;
+  height: 100%;
+  padding: 0;
+  border: 0;
+  background: none;
+  cursor: zoom-in;
+}
+.gallery-img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform .4s ease;
+}
+.gallery-open:hover .gallery-img,
+.gallery-open:focus-visible .gallery-img { transform: scale(1.08); }
+.gallery-open:focus-visible { outline: 3px solid var(--panda); outline-offset: -3px; }
+.like-btn {
+  position: absolute;
+  top: .6rem;
+  right: .6rem;
+  width: 2.3rem;
+  height: 2.3rem;
+  padding: 0;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  transition: transform .15s ease;
+}
+.like-btn:hover { transform: scale(1.15); }
+.like-btn[aria-pressed="true"] { color: #dc3545; }
+
+/* Lightbox */
+.lightbox-img { max-width: 100%; max-height: 75vh; object-fit: contain; }
+.lightbox-nav { position: absolute; top: 50%; transform: translateY(-50%); opacity: .8; }
+.lightbox-prev { left: .5rem; }
+.lightbox-next { right: .5rem; }
+
+/* Quiz / bamboo */
+.quiz-card, .bamboo-card { max-width: 42rem; }
+#quizOptions .btn { text-align: left; }
+#quizOptions .btn.correct { background: #198754; border-color: #198754; color: #fff; }
+#quizOptions .btn.wrong { background: #dc3545; border-color: #dc3545; color: #fff; }
+
+/* Back to top */
+.back-to-top {
+  position: fixed;
+  right: 1.25rem;
+  bottom: 1.25rem;
+  width: 3rem;
+  height: 3rem;
+  z-index: 1030;
+  padding: 0;
+}
+.back-to-top[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .gallery-img, .like-btn { transition: none; }
+  .gallery-open:hover .gallery-img { transform: none; }
+}

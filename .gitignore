@@ -1,0 +1,3 @@
+# Internal agent tooling and audit notes: not part of the published site
+.factory/
+.omv/

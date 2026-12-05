@@ -1,0 +1,530 @@
+<!DOCTYPE html>
+<html lang="en" data-bs-theme="light">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data:; font-src 'self'; connect-src 'none'; form-action 'none'; base-uri 'self'; object-src 'none'">
+  <meta name="description" content="A fan site for red panda lovers: photos, facts, a quiz and a bamboo calculator.">
+  <title>Red Panda Lovers - a fan site for Ailurus fulgens</title>
+  <link rel="stylesheet" href="assets/vendor/bootstrap/css/bootstrap.min.css">
+  <link rel="stylesheet" href="assets/vendor/bootstrap-icons/bootstrap-icons.min.css">
+  <link rel="stylesheet" href="assets/css/styles.css">
+  <script src="assets/vendor/bootstrap/js/bootstrap.bundle.min.js" defer></script>
+  <script src="assets/js/panda-core.js" defer></script>
+  <script src="assets/js/app.js" defer></script>
+</head>
+<body data-bs-spy="scroll" data-bs-target="#mainNav" data-bs-root-margin="0px 0px -40%">
+  <a class="visually-hidden-focusable position-absolute p-2" href="#about">Skip to content</a>
+
+  <nav id="mainNav" class="navbar navbar-expand-lg sticky-top bg-body-tertiary border-bottom">
+    <div class="container">
+      <a class="navbar-brand fw-bold" href="#home"><i class="bi bi-balloon-heart-fill text-panda" aria-hidden="true"></i> Red Panda Lovers</a>
+      <button class="navbar-toggler" type="button" data-bs-toggle="collapse" data-bs-target="#navMenu" aria-controls="navMenu" aria-expanded="false" aria-label="Toggle navigation">
+        <span class="navbar-toggler-icon"></span>
+      </button>
+      <div class="collapse navbar-collapse" id="navMenu">
+        <ul class="navbar-nav me-auto mb-2 mb-lg-0">
+          <li class="nav-item"><a class="nav-link" href="#home">Home</a></li>
+          <li class="nav-item"><a class="nav-link" href="#about">About</a></li>
+          <li class="nav-item"><a class="nav-link" href="#gallery">Gallery</a></li>
+          <li class="nav-item"><a class="nav-link" href="#facts">Facts</a></li>
+          <li class="nav-item"><a class="nav-link" href="#quiz">Quiz</a></li>
+          <li class="nav-item"><a class="nav-link" href="#bamboo">Bamboo</a></li>
+          <li class="nav-item"><a class="nav-link" href="#join">Join</a></li>
+          <li class="nav-item"><a class="nav-link" href="#credits">Credits</a></li>
+        </ul>
+        <button id="themeToggle" type="button" class="btn btn-outline-secondary btn-sm" aria-label="Switch to dark mode" aria-pressed="false">
+          <i class="bi bi-moon-stars-fill" aria-hidden="true"></i>
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <header id="home">
+    <div id="heroCarousel" class="carousel slide carousel-fade hero-carousel" data-bs-ride="carousel" aria-label="Red panda highlights">
+      <div class="carousel-indicators">
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="0" class="active" aria-current="true" aria-label="Slide 1"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="1" aria-label="Slide 2"></button>
+        <button type="button" data-bs-target="#heroCarousel" data-bs-slide-to="2" aria-label="Slide 3"></button>
+      </div>
+      <div class="carousel-inner">
+        <div class="carousel-item active">
+          <img src="assets/img/full/01.jpg" class="d-block w-100 hero-img" alt="A wild red panda resting on a mossy branch" width="1280" height="853" fetchpriority="high">
+          <div class="carousel-caption hero-caption">
+            <h1 class="display-4 fw-bold">Meet the red panda</h1>
+            <p class="lead d-none d-sm-block">The shy, fluffy tree-dweller of the Himalayan forests.</p>
+            <a href="#gallery" class="btn btn-panda btn-lg">See the gallery</a>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/full/06.jpg" class="d-block w-100 hero-img" alt="Red panda climbing down a log" width="1280" height="969" loading="lazy">
+          <div class="carousel-caption hero-caption">
+            <h2 class="display-5 fw-bold">Born climbers</h2>
+            <p class="d-none d-sm-block">They can even climb down trees headfirst.</p>
+          </div>
+        </div>
+        <div class="carousel-item">
+          <img src="assets/img/full/03.jpg" class="d-block w-100 hero-img" alt="Close-up face portrait of a red panda" width="1280" height="1043" loading="lazy">
+          <div class="carousel-caption hero-caption">
+            <h2 class="display-5 fw-bold">That face!</h2>
+            <p class="d-none d-sm-block">Try the quiz and see how much you know about them.</p>
+            <a href="#quiz" class="btn btn-panda">Take the quiz</a>
+          </div>
+        </div>
+      </div>
+      <button class="carousel-control-prev" type="button" data-bs-target="#heroCarousel" data-bs-slide="prev">
+        <span class="carousel-control-prev-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Previous</span>
+      </button>
+      <button class="carousel-control-next" type="button" data-bs-target="#heroCarousel" data-bs-slide="next">
+        <span class="carousel-control-next-icon" aria-hidden="true"></span>
+        <span class="visually-hidden">Next</span>
+      </button>
+    </div>
+  </header>
+
+  <main>
+    <section id="about" class="py-5">
+      <div class="container">
+        <div class="row align-items-center g-4">
+          <div class="col-lg-6">
+            <h2 class="section-title">About the red panda</h2>
+            <p>
+              The red panda (<em><span class="term" tabindex="0" role="button" data-bs-toggle="tooltip" data-bs-title="Latin for &quot;shining cat-like animal&quot;">Ailurus fulgens</span></em>)
+              is a small mammal with rusty-red fur, a ringed bushy tail and a white-marked face. Despite the name, it is not a close relative of the giant panda or of bears:
+              it is the only living member of its own family, Ailuridae.
+            </p>
+            <p>
+              It grips bamboo with its
+              <button type="button" class="btn btn-link p-0 align-baseline term-btn" data-bs-toggle="popover" data-bs-trigger="focus" data-bs-title="The false thumb" data-bs-content="An enlarged wrist bone (the radial sesamoid) works like an extra thumb, so red pandas can hold bamboo stems firmly.">false thumb</button>
+              and spends most of its life high in the trees.
+            </p>
+          </div>
+          <div class="col-lg-6">
+            <div class="row row-cols-2 g-3 text-center">
+              <div class="col"><div class="stat-card p-3 rounded-3 h-100">
+                <div class="stat-number"><span class="stat-counter" data-target="5">5</span></div>
+                <div class="small text-body-secondary">countries in its range</div>
+              </div></div>
+              <div class="col"><div class="stat-card p-3 rounded-3 h-100">
+                <div class="stat-number"><span class="stat-counter" data-target="4800">4800</span> m</div>
+                <div class="small text-body-secondary">maximum altitude</div>
+              </div></div>
+              <div class="col"><div class="stat-card p-3 rounded-3 h-100">
+                <div class="stat-number"><span class="stat-counter" data-target="59">59</span> cm</div>
+                <div class="small text-body-secondary">maximum tail length</div>
+              </div></div>
+              <div class="col"><div class="stat-card p-3 rounded-3 h-100">
+                <div class="stat-number">&lt; <span class="stat-counter" data-target="10000">10000</span></div>
+                <div class="small text-body-secondary">left in the wild</div>
+              </div></div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="gallery" class="py-5 bg-body-tertiary">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-end gap-3 mb-4">
+          <div>
+            <h2 class="section-title mb-1">Photo gallery</h2>
+            <p class="mb-0 text-body-secondary">Click a photo to enlarge it, and tap the heart to save your favourites.</p>
+          </div>
+          <div class="text-end">
+            <span class="badge text-bg-danger fs-6"><i class="bi bi-heart-fill" aria-hidden="true"></i> <span id="likeTotal">0</span> favourites</span>
+          </div>
+        </div>
+        <div id="galleryFilters" class="btn-group flex-wrap mb-4" role="group" aria-label="Filter photos">
+          <button type="button" class="btn btn-outline-panda active" data-filter="all" aria-pressed="true">All</button>
+          <button type="button" class="btn btn-outline-panda" data-filter="trees" aria-pressed="false">In the trees</button>
+          <button type="button" class="btn btn-outline-panda" data-filter="portraits" aria-pressed="false">Portraits</button>
+          <button type="button" class="btn btn-outline-panda" data-filter="on-the-move" aria-pressed="false">On the move</button>
+          <button type="button" class="btn btn-outline-panda" data-filter="snacking" aria-pressed="false">Snacking</button>
+        </div>
+        <div id="galleryGrid" class="row row-cols-1 row-cols-md-2 row-cols-lg-3 g-4">
+          <div class="col gallery-item" data-id="01" data-tags="trees" data-credit="Sunuwargr, CC BY-SA 4.0">
+            <figure class="card gallery-card h-100 shadow-sm mb-0">
+              <div class="gallery-media">
+                <button type="button" class="gallery-open" aria-label="Open photo: A wild red panda resting on a mossy branch">
+                  <img src="assets/img/thumb/01.jpg" data-full="assets/img/full/01.jpg" alt="A wild red panda resting on a mossy branch" loading="lazy" width="500" height="333" class="gallery-img">
+                </button>
+                <button type="button" class="like-btn btn btn-light btn-sm rounded-circle" data-id="01" aria-pressed="false" aria-label="Favourite this photo" data-bs-toggle="tooltip" data-bs-title="Favourite">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+              </div>
+              <figcaption class="card-body py-2 small text-body-secondary">A wild red panda resting on a mossy branch</figcaption>
+            </figure>
+          </div>
+          <div class="col gallery-item" data-id="02" data-tags="trees" data-credit="Ganga Raj Sunuwar (derivative: UnpetitproleX), CC BY-SA 4.0">
+            <figure class="card gallery-card h-100 shadow-sm mb-0">
+              <div class="gallery-media">
+                <button type="button" class="gallery-open" aria-label="Open photo: Two red panda cubs sitting on tree branches">
+                  <img src="assets/img/thumb/02.jpg" data-full="assets/img/full/02.jpg" alt="Two red panda cubs sitting on tree branches" loading="lazy" width="500" height="333" class="gallery-img">
+                </button>
+                <button type="button" class="like-btn btn btn-light btn-sm rounded-circle" data-id="02" aria-pressed="false" aria-label="Favourite this photo" data-bs-toggle="tooltip" data-bs-title="Favourite">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+              </div>
+              <figcaption class="card-body py-2 small text-body-secondary">Two red panda cubs sitting on tree branches</figcaption>
+            </figure>
+          </div>
+          <div class="col gallery-item" data-id="03" data-tags="portraits" data-credit="H. Zell, CC BY-SA 3.0">
+            <figure class="card gallery-card h-100 shadow-sm mb-0">
+              <div class="gallery-media">
+                <button type="button" class="gallery-open" aria-label="Open photo: Close-up face portrait of a red panda">
+                  <img src="assets/img/thumb/03.jpg" data-full="assets/img/full/03.jpg" alt="Close-up face portrait of a red panda" loading="lazy" width="500" height="407" class="gallery-img">
+                </button>
+                <button type="button" class="like-btn btn btn-light btn-sm rounded-circle" data-id="03" aria-pressed="false" aria-label="Favourite this photo" data-bs-toggle="tooltip" data-bs-title="Favourite">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+              </div>
+              <figcaption class="card-body py-2 small text-body-secondary">Close-up face portrait of a red panda</figcaption>
+            </figure>
+          </div>
+          <div class="col gallery-item" data-id="04" data-tags="portraits" data-credit="H. Zell, CC BY-SA 3.0">
+            <figure class="card gallery-card h-100 shadow-sm mb-0">
+              <div class="gallery-media">
+                <button type="button" class="gallery-open" aria-label="Open photo: Red panda portrait with its tongue sticking out">
+                  <img src="assets/img/thumb/04.jpg" data-full="assets/img/full/04.jpg" alt="Red panda portrait with its tongue sticking out" loading="lazy" width="500" height="663" class="gallery-img">
+                </button>
+                <button type="button" class="like-btn btn btn-light btn-sm rounded-circle" data-id="04" aria-pressed="false" aria-label="Favourite this photo" data-bs-toggle="tooltip" data-bs-title="Favourite">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+              </div>
+              <figcaption class="card-body py-2 small text-body-secondary">Red panda portrait with its tongue sticking out</figcaption>
+            </figure>
+          </div>
+          <div class="col gallery-item" data-id="05" data-tags="on-the-move" data-credit="Gzzz, CC BY-SA 3.0">
+            <figure class="card gallery-card h-100 shadow-sm mb-0">
+              <div class="gallery-media">
+                <button type="button" class="gallery-open" aria-label="Open photo: Red panda walking on grass with its ringed tail visible">
+                  <img src="assets/img/thumb/05.jpg" data-full="assets/img/full/05.jpg" alt="Red panda walking on grass with its ringed tail visible" loading="lazy" width="500" height="322" class="gallery-img">
+                </button>
+                <button type="button" class="like-btn btn btn-light btn-sm rounded-circle" data-id="05" aria-pressed="false" aria-label="Favourite this photo" data-bs-toggle="tooltip" data-bs-title="Favourite">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+              </div>
+              <figcaption class="card-body py-2 small text-body-secondary">Red panda walking on grass with its ringed tail visible</figcaption>
+            </figure>
+          </div>
+          <div class="col gallery-item" data-id="06" data-tags="on-the-move trees" data-credit="Rorolinus, CC BY-SA 4.0">
+            <figure class="card gallery-card h-100 shadow-sm mb-0">
+              <div class="gallery-media">
+                <button type="button" class="gallery-open" aria-label="Open photo: Red panda climbing down a log">
+                  <img src="assets/img/thumb/06.jpg" data-full="assets/img/full/06.jpg" alt="Red panda climbing down a log" loading="lazy" width="500" height="378" class="gallery-img">
+                </button>
+                <button type="button" class="like-btn btn btn-light btn-sm rounded-circle" data-id="06" aria-pressed="false" aria-label="Favourite this photo" data-bs-toggle="tooltip" data-bs-title="Favourite">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+              </div>
+              <figcaption class="card-body py-2 small text-body-secondary">Red panda climbing down a log</figcaption>
+            </figure>
+          </div>
+          <div class="col gallery-item" data-id="07" data-tags="snacking" data-credit="Anil Öztas, Free Art License 1.3">
+            <figure class="card gallery-card h-100 shadow-sm mb-0">
+              <div class="gallery-media">
+                <button type="button" class="gallery-open" aria-label="Open photo: Red panda among bamboo leaves">
+                  <img src="assets/img/thumb/07.jpg" data-full="assets/img/full/07.jpg" alt="Red panda among bamboo leaves" loading="lazy" width="500" height="333" class="gallery-img">
+                </button>
+                <button type="button" class="like-btn btn btn-light btn-sm rounded-circle" data-id="07" aria-pressed="false" aria-label="Favourite this photo" data-bs-toggle="tooltip" data-bs-title="Favourite">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+              </div>
+              <figcaption class="card-body py-2 small text-body-secondary">Red panda among bamboo leaves</figcaption>
+            </figure>
+          </div>
+          <div class="col gallery-item" data-id="08" data-tags="portraits" data-credit="Christian Mehlführer, CC BY 2.5">
+            <figure class="card gallery-card h-100 shadow-sm mb-0">
+              <div class="gallery-media">
+                <button type="button" class="gallery-open" aria-label="Open photo: Red panda portrait with tongue out among yellow autumn leaves">
+                  <img src="assets/img/thumb/08.jpg" data-full="assets/img/full/08.jpg" alt="Red panda portrait with tongue out among yellow autumn leaves" loading="lazy" width="500" height="333" class="gallery-img">
+                </button>
+                <button type="button" class="like-btn btn btn-light btn-sm rounded-circle" data-id="08" aria-pressed="false" aria-label="Favourite this photo" data-bs-toggle="tooltip" data-bs-title="Favourite">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+              </div>
+              <figcaption class="card-body py-2 small text-body-secondary">Red panda portrait with tongue out among yellow autumn leaves</figcaption>
+            </figure>
+          </div>
+          <div class="col gallery-item" data-id="09" data-tags="on-the-move" data-credit="Musicaline, CC BY-SA 4.0">
+            <figure class="card gallery-card h-100 shadow-sm mb-0">
+              <div class="gallery-media">
+                <button type="button" class="gallery-open" aria-label="Open photo: Red panda standing on logs with its mouth open">
+                  <img src="assets/img/thumb/09.jpg" data-full="assets/img/full/09.jpg" alt="Red panda standing on logs with its mouth open" loading="lazy" width="500" height="333" class="gallery-img">
+                </button>
+                <button type="button" class="like-btn btn btn-light btn-sm rounded-circle" data-id="09" aria-pressed="false" aria-label="Favourite this photo" data-bs-toggle="tooltip" data-bs-title="Favourite">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+              </div>
+              <figcaption class="card-body py-2 small text-body-secondary">Red panda standing on logs with its mouth open</figcaption>
+            </figure>
+          </div>
+          <div class="col gallery-item" data-id="10" data-tags="snacking portraits" data-credit="Musicaline, CC BY-SA 4.0">
+            <figure class="card gallery-card h-100 shadow-sm mb-0">
+              <div class="gallery-media">
+                <button type="button" class="gallery-open" aria-label="Open photo: Red panda munching on leaves">
+                  <img src="assets/img/thumb/10.jpg" data-full="assets/img/full/10.jpg" alt="Red panda munching on leaves" loading="lazy" width="500" height="333" class="gallery-img">
+                </button>
+                <button type="button" class="like-btn btn btn-light btn-sm rounded-circle" data-id="10" aria-pressed="false" aria-label="Favourite this photo" data-bs-toggle="tooltip" data-bs-title="Favourite">
+                  <i class="bi bi-heart" aria-hidden="true"></i>
+                </button>
+              </div>
+              <figcaption class="card-body py-2 small text-body-secondary">Red panda munching on leaves</figcaption>
+            </figure>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="facts" class="py-5">
+      <div class="container">
+        <div class="d-flex flex-wrap justify-content-between align-items-center gap-3 mb-4">
+          <h2 class="section-title mb-0">Red panda facts</h2>
+          <button id="randomFactBtn" type="button" class="btn btn-panda"><i class="bi bi-dice-5-fill" aria-hidden="true"></i> Surprise me with a fact</button>
+        </div>
+        <div id="factsAccordion" class="accordion">
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button" type="button" data-bs-toggle="collapse" data-bs-target="#factHabitat" aria-expanded="true" aria-controls="factHabitat"><i class="bi bi-tree-fill me-2" aria-hidden="true"></i> Habitat</button>
+            </h3>
+            <div id="factHabitat" class="accordion-collapse collapse show" data-bs-parent="#factsAccordion">
+              <div class="accordion-body">Red pandas live in cool temperate forests of the eastern Himalayas and south-western China, in Nepal, India, Bhutan, Myanmar and China, usually between 2,200 and 4,800 metres, where bamboo grows under old trees.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#factDiet" aria-expanded="false" aria-controls="factDiet"><i class="bi bi-cup-hot-fill me-2" aria-hidden="true"></i> Diet</button>
+            </h3>
+            <div id="factDiet" class="accordion-collapse collapse" data-bs-parent="#factsAccordion">
+              <div class="accordion-body">Bamboo leaves and shoots are the main food, with fruit, acorns, blossoms, eggs and insects as extras. Bamboo gives little energy, so red pandas rest a lot and eat for many hours each day.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#factBehaviour" aria-expanded="false" aria-controls="factBehaviour"><i class="bi bi-moon-stars-fill me-2" aria-hidden="true"></i> Behaviour</button>
+            </h3>
+            <div id="factBehaviour" class="accordion-collapse collapse" data-bs-parent="#factsAccordion">
+              <div class="accordion-body">Red pandas are mostly solitary and are most active at dawn and dusk. They sleep in the trees, curled up with the tail over the face. When threatened they stand on their hind legs to look bigger.</div>
+            </div>
+          </div>
+          <div class="accordion-item">
+            <h3 class="accordion-header">
+              <button class="accordion-button collapsed" type="button" data-bs-toggle="collapse" data-bs-target="#factConservation" aria-expanded="false" aria-controls="factConservation"><i class="bi bi-shield-fill-check me-2" aria-hidden="true"></i> Conservation</button>
+            </h3>
+            <div id="factConservation" class="accordion-collapse collapse" data-bs-parent="#factsAccordion">
+              <div class="accordion-body">The IUCN lists the red panda as Endangered. The main threats are habitat loss, fragmentation and poaching. Protecting forests and wildlife corridors helps, and so does supporting reputable conservation groups.</div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="quiz" class="py-5 bg-body-tertiary">
+      <div class="container">
+        <h2 class="section-title">Red panda quiz</h2>
+        <div id="quizCard" class="card shadow-sm mx-auto quiz-card">
+          <div class="card-body p-4">
+            <div id="quizProgress" class="progress mb-3">
+              <div class="progress-bar bg-panda" role="progressbar" aria-label="Quiz progress" aria-valuenow="0" aria-valuemin="0" aria-valuemax="100"></div>
+            </div>
+            <div id="quizRunning">
+              <p class="small text-body-secondary mb-1" id="quizCounter">Question 1</p>
+              <h3 id="quizQuestion" class="h5 mb-3">Loading question...</h3>
+              <div id="quizOptions" class="d-grid gap-2 mb-3"></div>
+              <div id="quizFeedback" class="mb-3" aria-live="polite"></div>
+              <button id="quizNext" type="button" class="btn btn-panda" disabled>Next</button>
+            </div>
+            <div id="quizResult" class="text-center" hidden>
+              <i class="bi bi-trophy-fill display-3 text-panda" aria-hidden="true"></i>
+              <h3 class="h4 mt-2" id="quizVerdict"></h3>
+              <p id="quizScore" class="lead"></p>
+              <button id="quizRestart" type="button" class="btn btn-outline-panda">Try again</button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="bamboo" class="py-5">
+      <div class="container">
+        <h2 class="section-title">Bamboo calculator</h2>
+        <p class="text-body-secondary">Red pandas eat roughly 20–30 % of their body weight in bamboo every day. Pick a weight for a fun estimate (an adult red panda weighs about 3–6 kg).</p>
+        <div class="card shadow-sm bamboo-card">
+          <div class="card-body p-4">
+            <label for="weightRange" class="form-label">Body weight: <output id="weightValue" for="weightRange">60</output> kg</label>
+            <input type="range" class="form-range" id="weightRange" min="1" max="150" value="60" step="1">
+            <p class="mb-0 fs-5"><i class="bi bi-flower1 text-success" aria-hidden="true"></i> Daily bamboo: <strong id="bambooResult" aria-live="polite">12–18 kg</strong></p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="join" class="py-5 bg-body-tertiary">
+      <div class="container">
+        <h2 class="section-title">Join the fan club</h2>
+        <div class="row">
+          <div class="col-lg-7">
+            <form id="joinForm" class="needs-validation card shadow-sm card-body p-4" novalidate>
+              <div class="mb-3">
+                <label for="joinName" class="form-label">Your name</label>
+                <input type="text" class="form-control" id="joinName" name="name" autocomplete="name" required maxlength="80">
+                <div class="invalid-feedback">Please tell us your name.</div>
+              </div>
+              <div class="mb-3">
+                <label for="joinEmail" class="form-label">Email</label>
+                <input type="email" class="form-control" id="joinEmail" name="email" autocomplete="email" required maxlength="120">
+                <div class="invalid-feedback">Please enter a valid email address.</div>
+              </div>
+              <div class="mb-3">
+                <label for="joinFavorite" class="form-label">Favourite thing about red pandas</label>
+                <select class="form-select" id="joinFavorite" name="favorite">
+                  <option value="tail">The fluffy tail</option>
+                  <option value="face">The cute face</option>
+                  <option value="climbing">Climbing skills</option>
+                  <option value="bamboo">Love of bamboo</option>
+                </select>
+                <div class="invalid-feedback">Please choose an option.</div>
+              </div>
+              <div class="form-check mb-3">
+                <input class="form-check-input" type="checkbox" id="joinAgree" name="agree" required>
+                <label class="form-check-label" for="joinAgree">I promise to love red pandas</label>
+                <div class="invalid-feedback">You need to make the promise to join.</div>
+              </div>
+              <button type="submit" class="btn btn-panda"><i class="bi bi-send-fill" aria-hidden="true"></i> Join</button>
+              <p class="form-text mt-3 mb-0">Nothing is sent anywhere: this demo form only checks your input in the browser.</p>
+            </form>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="credits" class="py-5">
+      <div class="container">
+        <h2 class="section-title">Photo credits</h2>
+        <p class="text-body-secondary">All photos come from Wikimedia Commons and are used under the licences below. Some were resized.</p>
+        <div class="table-responsive">
+          <table class="table table-sm align-middle">
+            <thead>
+              <tr><th scope="col">#</th><th scope="col">Title</th><th scope="col">Author</th><th scope="col">Source</th><th scope="col">Licence</th></tr>
+            </thead>
+            <tbody>
+            <tr data-photo="01">
+              <td>01</td>
+              <td>Red Panda, Gentle Tree-Dweller of the Himalayas</td>
+              <td>Sunuwargr</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Red_Panda%2C_Gentle_Tree-Dweller_of_the_Himalayas.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></td>
+              <td><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></td>
+            </tr>
+            <tr data-photo="02">
+              <td>02</td>
+              <td>Two Red Panda Cubs in the Tree 01</td>
+              <td>Ganga Raj Sunuwar (derivative: UnpetitproleX)</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Two_Red_Panda_Cubs_in_the_Tree_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></td>
+              <td><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></td>
+            </tr>
+            <tr data-photo="03">
+              <td>03</td>
+              <td>Ailurus fulgens - Karlsruhe Zoo 01</td>
+              <td>H. Zell</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Ailurus_fulgens_-_Karlsruhe_Zoo_01.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></td>
+              <td><a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></td>
+            </tr>
+            <tr data-photo="04">
+              <td>04</td>
+              <td>Ailurus fulgens - Karlsruhe Zoo 02</td>
+              <td>H. Zell</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Ailurus_fulgens_-_Karlsruhe_Zoo_02.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></td>
+              <td><a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></td>
+            </tr>
+            <tr data-photo="05">
+              <td>05</td>
+              <td>Ailurus fulgens Cerza</td>
+              <td>Gzzz</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Ailurus_fulgens_Cerza.JPG" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></td>
+              <td><a href="https://creativecommons.org/licenses/by-sa/3.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 3.0</a></td>
+            </tr>
+            <tr data-photo="06">
+              <td>06</td>
+              <td>Ailurus fulgens In the Beauval Zoo</td>
+              <td>Rorolinus</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Ailurus_fulgens_In_the_Beauval_Zoo.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></td>
+              <td><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></td>
+            </tr>
+            <tr data-photo="07">
+              <td>07</td>
+              <td>Ailurus fulgens, Krefeld (DE) -- 2023 -- 0306</td>
+              <td>Anil Öztas</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Ailurus_fulgens%2C_Krefeld_%28DE%29_--_2023_--_0306.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></td>
+              <td><a href="https://artlibre.org/licence/lal/en/" target="_blank" rel="noopener noreferrer">Free Art License 1.3</a></td>
+            </tr>
+            <tr data-photo="08">
+              <td>08</td>
+              <td>MC KleinerPanda</td>
+              <td>Christian Mehlführer</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:MC_KleinerPanda.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></td>
+              <td><a href="https://creativecommons.org/licenses/by/2.5/" target="_blank" rel="noopener noreferrer">CC BY 2.5</a></td>
+            </tr>
+            <tr data-photo="09">
+              <td>09</td>
+              <td>Panda roux DSCF1202</td>
+              <td>Musicaline</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Panda_roux_DSCF1202.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></td>
+              <td><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></td>
+            </tr>
+            <tr data-photo="10">
+              <td>10</td>
+              <td>Panda roux DSCF1293</td>
+              <td>Musicaline</td>
+              <td><a href="https://commons.wikimedia.org/wiki/File:Panda_roux_DSCF1293.jpg" target="_blank" rel="noopener noreferrer">Wikimedia Commons</a></td>
+              <td><a href="https://creativecommons.org/licenses/by-sa/4.0/" target="_blank" rel="noopener noreferrer">CC BY-SA 4.0</a></td>
+            </tr>
+            </tbody>
+          </table>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="py-4 border-top text-center text-body-secondary small">
+    <div class="container">Made with <i class="bi bi-heart-fill text-danger" aria-hidden="true"></i> for red pandas. Built with Bootstrap 5.</div>
+  </footer>
+
+  <div class="modal fade" id="lightboxModal" tabindex="-1" aria-labelledby="lightboxCaption" aria-hidden="true">
+    <div class="modal-dialog modal-xl modal-dialog-centered">
+      <div class="modal-content bg-dark text-white">
+        <div class="modal-header border-0">
+          <h2 class="modal-title fs-6" id="lightboxCaption"></h2>
+          <button type="button" class="btn-close btn-close-white" data-bs-dismiss="modal" aria-label="Close"></button>
+        </div>
+        <div class="modal-body text-center position-relative p-0">
+          <img id="lightboxImage" class="lightbox-img" src="data:image/gif;base64,R0lGODlhAQABAAAAACH5BAEKAAEALAAAAAABAAEAAAICTAEAOw==" alt="Enlarged red panda photo">
+          <button id="lightboxPrev" type="button" class="btn btn-dark lightbox-nav lightbox-prev" aria-label="Previous photo"><i class="bi bi-chevron-left" aria-hidden="true"></i></button>
+          <button id="lightboxNext" type="button" class="btn btn-dark lightbox-nav lightbox-next" aria-label="Next photo"><i class="bi bi-chevron-right" aria-hidden="true"></i></button>
+        </div>
+      </div>
+    </div>
+  </div>
+
+  <div class="toast-container position-fixed bottom-0 start-50 translate-middle-x p-3">
+    <div id="factToast" class="toast" role="status" aria-live="polite" aria-atomic="true">
+      <div class="toast-header">
+        <i class="bi bi-lightbulb-fill text-warning me-2" aria-hidden="true"></i>
+        <strong class="me-auto">Did you know?</strong>
+        <button type="button" class="btn-close" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+      <div id="factToastBody" class="toast-body"></div>
+    </div>
+    <div id="joinToast" class="toast text-bg-success" role="status" aria-live="polite" aria-atomic="true">
+      <div class="d-flex">
+        <div class="toast-body">Welcome to the club! Thanks for loving red pandas.</div>
+        <button type="button" class="btn-close btn-close-white me-2 m-auto" data-bs-dismiss="toast" aria-label="Close"></button>
+      </div>
+    </div>
+  </div>
+
+  <button id="backToTop" type="button" class="btn btn-panda rounded-circle back-to-top" aria-label="Back to top" hidden>
+    <i class="bi bi-arrow-up" aria-hidden="true"></i>
+  </button>
+</body>
+</html>
