@@ -131,3 +131,93 @@ test('data', () => {
   C.FACTS.forEach((f) => assert.ok(typeof f === 'string' && f.trim()));
   assert.deepEqual(C.STORAGE_KEYS, { likes: 'rp-likes', theme: 'rp-theme' });
 });
+
+// ---- extracted helpers ----
+const seeded = (seed) => () => { seed = (seed * 1664525 + 1013904223) % 4294967296; return seed / 4294967296; };
+
+test('shuffle: permutation, no mutation, deterministic, non-array', () => {
+  const input = [1, 2, 3, 4, 5, 6];
+  const copy = input.slice();
+  for (let s = 1; s < 20; s++) {
+    const out = C.shuffle(input, seeded(s));
+    assert.deepEqual(out.slice().sort(), copy);
+    assert.deepEqual(input, copy);
+    assert.notEqual(out, input);
+  }
+  assert.deepEqual(C.shuffle(input, () => 0), C.shuffle(input, () => 0));
+  assert.deepEqual(C.shuffle(input, () => 0), [2, 3, 4, 5, 6, 1]);
+  assert.deepEqual(C.shuffle(null), []);
+  assert.deepEqual(C.shuffle('abc'), []);
+  assert.deepEqual(C.shuffle([]), []);
+  assert.equal(C.shuffle([1, 2, 3]).length, 3);
+});
+
+test('shuffleQuestion keeps correct answer and does not mutate', () => {
+  const q = { question: 'Q', explanation: 'E', options: ['a', 'b', 'c', 'd'], answer: 2 };
+  const snap = JSON.stringify(q);
+  for (let s = 1; s < 30; s++) {
+    const r = C.shuffleQuestion(q, seeded(s));
+    assert.equal(r.options[r.answer], 'c');
+    assert.deepEqual(r.options.slice().sort(), ['a', 'b', 'c', 'd']);
+    assert.equal(r.question, 'Q');
+    assert.equal(r.explanation, 'E');
+    assert.notEqual(r, q);
+  }
+  assert.equal(JSON.stringify(q), snap);
+});
+
+test('buildQuiz', () => {
+  const snap = JSON.stringify(C.QUIZ_QUESTIONS);
+  for (let s = 1; s < 10; s++) {
+    const quiz = C.buildQuiz(C.QUIZ_QUESTIONS, seeded(s));
+    assert.equal(quiz.length, C.QUIZ_QUESTIONS.length);
+    quiz.forEach((q) => {
+      const orig = C.QUIZ_QUESTIONS.find((o) => o.question === q.question);
+      assert.ok(orig);
+      assert.equal(q.options[q.answer], orig.options[orig.answer]);
+    });
+  }
+  assert.equal(JSON.stringify(C.QUIZ_QUESTIONS), snap);
+  assert.deepEqual(C.buildQuiz(C.QUIZ_QUESTIONS, () => 0), C.buildQuiz(C.QUIZ_QUESTIONS, () => 0));
+  assert.deepEqual(C.buildQuiz(undefined), []);
+});
+
+test('nextTheme', () => {
+  assert.equal(C.nextTheme('dark'), 'light');
+  assert.equal(C.nextTheme('light'), 'dark');
+  assert.equal(C.nextTheme(undefined), 'dark');
+});
+
+test('clampNumber', () => {
+  assert.equal(C.clampNumber('60', 1, 150, 1), 60);
+  assert.equal(C.clampNumber('abc', 1, 150, 1), 1);
+  assert.equal(C.clampNumber('', 1, 150, 1), 1);
+  assert.equal(C.clampNumber(999, 1, 150, 1), 150);
+  assert.equal(C.clampNumber(-5, 1, 150, 1), 1);
+  assert.equal(C.clampNumber(NaN, 1, 150, 7), 7);
+  assert.equal(C.clampNumber(Infinity, 1, 150, 7), 7);
+});
+
+test('formatBambooRange', () => {
+  assert.equal(C.formatBambooRange({ min: 12, max: 18 }), '12\u201318 kg');
+});
+
+test('parseTags', () => {
+  assert.deepEqual(C.parseTags(' a  b '), ['a', 'b']);
+  assert.deepEqual(C.parseTags(''), []);
+  assert.deepEqual(C.parseTags(null), []);
+  assert.deepEqual(C.parseTags('x\ty\nz'), ['x', 'y', 'z']);
+});
+
+test('progressPercent', () => {
+  assert.equal(C.progressPercent(3, 6), 50);
+  assert.equal(C.progressPercent(1, 3), 33);
+  assert.equal(C.progressPercent(6, 6), 100);
+  assert.equal(C.progressPercent(1, 0), 0);
+  assert.equal(C.progressPercent(9, 6), 100);
+  assert.equal(C.progressPercent(-1, 6), 0);
+});
+
+test('formatScore', () => {
+  assert.equal(C.formatScore({ correct: 4, total: 6, percent: 67 }), 'You got 4 of 6 right (67%).');
+});

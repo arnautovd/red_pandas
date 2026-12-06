@@ -359,5 +359,37 @@ class TestAssets(unittest.TestCase):
         self.assertNotIn("innerHTML", src)
 
 
+class TestRefactor(unittest.TestCase):
+    def appsrc(self):
+        return read("assets/js/app.js").decode()
+
+    def test_app_no_forbidden_constructs(self):
+        src = self.appsrc()
+        self.assertNotIn("eval(", src)
+        self.assertIsNone(re.search(r"new\s+Function", src))
+        self.assertNotIn("function shuffle", src)
+
+    def test_app_uses_core_helpers(self):
+        src = self.appsrc()
+        for n in ["buildQuiz", "clampNumber", "formatBambooRange", "formatScore",
+                  "progressPercent", "parseTags", "nextTheme"]:
+            self.assertIn("Core." + n, src)
+
+    def test_app_named_initialisers(self):
+        src = self.appsrc()
+        for n in ["initTheme", "initBootstrapWidgets", "initCounters", "initGallery",
+                  "initFactToast", "initQuiz", "initBambooCalculator", "initJoinForm",
+                  "initBackToTop", "safeRun", "CONFIG"]:
+            self.assertIn(n, src)
+
+    def test_css_custom_properties(self):
+        css = read("assets/css/styles.css").decode()
+        self.assertIn("prefers-reduced-motion", css)
+        for v, c in [("--panda-btn-bg", "#b03d0c"), ("--panda-btn-hover-bg", "#8f3109"),
+                     ("--panda-btn-active-bg", "#7b2a08"), ("--panda-focus-rgb", "193, 68, 14")]:
+            self.assertRegex(css, re.escape(v) + r"\s*:\s*" + re.escape(c))
+            self.assertIn("var(" + v, css)
+
+
 if __name__ == "__main__":
     unittest.main()

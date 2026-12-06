@@ -19,13 +19,13 @@ python3 -m http.server 8000   # then visit http://localhost:8000
 - Strict Content-Security-Policy: no inline scripts, styles or event attributes
 
 ## Layout
-- `index.html`, `assets/css/styles.css`, `assets/js/panda-core.js` (pure logic, UMD), `assets/js/app.js` (DOM wiring)
+- `index.html`, `assets/css/styles.css`, `assets/js/panda-core.js` (pure logic, UMD), `assets/js/app.js` (DOM wiring, split into small null-safe feature initialisers)
 - `assets/vendor/`: Bootstrap 5.3.9 and Bootstrap Icons 1.13.2; `assets/img/`: photos
 - `scripts/fetch_assets.sh`: re-downloads the vendored libraries and photos (needs network; skips existing files)
 
 ## Tests
 ```sh
-python3 -m unittest discover -s tests -p 'test_*.py' && node --test tests/core.test.js
+python3 -m unittest discover -s tests -p 'test_*.py' && node --test tests/core.test.js tests/app.test.js
 ```
 
 ## Photo credits

@@ -4,6 +4,10 @@
   --panda-dark: #9a3409;
   --panda-soft: #fbe6dc;
   --bamboo: #5b8c3a;
+  --panda-btn-bg: #b03d0c;
+  --panda-btn-hover-bg: #8f3109;
+  --panda-btn-active-bg: #7b2a08;
+  --panda-focus-rgb: 193, 68, 14;
   --bs-link-color: var(--panda-dark);
   --bs-link-hover-color: var(--panda);
   --bs-link-color-rgb: 154, 52, 9;
@@ -28,29 +32,29 @@ html { scroll-behavior: smooth; scroll-padding-top: 4.5rem; }
 
 .btn-panda {
   --bs-btn-color: #fff;
-  --bs-btn-bg: #b03d0c;
-  --bs-btn-border-color: #b03d0c;
+  --bs-btn-bg: var(--panda-btn-bg);
+  --bs-btn-border-color: var(--panda-btn-bg);
   --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #8f3109;
-  --bs-btn-hover-border-color: #8f3109;
+  --bs-btn-hover-bg: var(--panda-btn-hover-bg);
+  --bs-btn-hover-border-color: var(--panda-btn-hover-bg);
   --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: #7b2a08;
-  --bs-btn-active-border-color: #7b2a08;
-  --bs-btn-disabled-bg: #b03d0c;
-  --bs-btn-disabled-border-color: #b03d0c;
-  --bs-btn-focus-shadow-rgb: 193, 68, 14;
+  --bs-btn-active-bg: var(--panda-btn-active-bg);
+  --bs-btn-active-border-color: var(--panda-btn-active-bg);
+  --bs-btn-disabled-bg: var(--panda-btn-bg);
+  --bs-btn-disabled-border-color: var(--panda-btn-bg);
+  --bs-btn-focus-shadow-rgb: var(--panda-focus-rgb);
 }
 
 .btn-outline-panda {
   --bs-btn-color: var(--panda-dark);
   --bs-btn-border-color: var(--panda);
   --bs-btn-hover-color: #fff;
-  --bs-btn-hover-bg: #b03d0c;
-  --bs-btn-hover-border-color: #b03d0c;
+  --bs-btn-hover-bg: var(--panda-btn-bg);
+  --bs-btn-hover-border-color: var(--panda-btn-bg);
   --bs-btn-active-color: #fff;
-  --bs-btn-active-bg: #b03d0c;
-  --bs-btn-active-border-color: #b03d0c;
-  --bs-btn-focus-shadow-rgb: 193, 68, 14;
+  --bs-btn-active-bg: var(--panda-btn-bg);
+  --bs-btn-active-border-color: var(--panda-btn-bg);
+  --bs-btn-focus-shadow-rgb: var(--panda-focus-rgb);
 }
 
 .section-title {

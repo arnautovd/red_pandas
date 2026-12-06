@@ -89,13 +89,23 @@
     return ((index % length) + length) % length;
   }
 
+  /** New object holding only the keys of `obj` whose value is exactly true. */
+  function copyTrueFlags(obj) {
+    var out = {};
+    Object.keys(obj).forEach(function (k) {
+      if (obj[k] === true) out[k] = true;
+    });
+    return out;
+  }
+
+  /** `rng` when it is a function, otherwise Math.random. */
+  function resolveRng(rng) {
+    return typeof rng === 'function' ? rng : Math.random;
+  }
+
   /** Return a new likes object with `id` toggled. Never mutates input. */
   function toggleLike(likes, id) {
-    var next = {};
-    var src = likes && typeof likes === 'object' ? likes : {};
-    Object.keys(src).forEach(function (k) {
-      if (src[k] === true) next[k] = true;
-    });
+    var next = copyTrueFlags(likes && typeof likes === 'object' ? likes : {});
     if (Object.prototype.hasOwnProperty.call(next, id)) {
       delete next[id];
     } else {
@@ -120,11 +130,7 @@
       return {};
     }
     if (!data || typeof data !== 'object' || Array.isArray(data)) return {};
-    var out = {};
-    Object.keys(data).forEach(function (k) {
-      if (data[k] === true) out[k] = true;
-    });
-    return out;
+    return copyTrueFlags(data);
   }
 
   function serializeLikes(likes) {
@@ -186,12 +192,76 @@
 
   /** Random index in [0, length), different from `previous` when length > 1. */
   function pickRandomIndex(length, previous, rng) {
-    var random = typeof rng === 'function' ? rng : Math.random;
+    var random = resolveRng(rng);
     if (!(length > 0)) return -1;
     if (length === 1) return 0;
     var idx = Math.min(length - 1, Math.floor(random() * length));
     if (idx === previous) idx = (idx + 1) % length;
     return idx;
+  }
+
+  /** Fisher-Yates shuffle on a copy; `rng` defaults to Math.random. */
+  function shuffle(arr, rng) {
+    if (!Array.isArray(arr)) return [];
+    var random = resolveRng(rng);
+    var a = arr.slice();
+    for (var i = a.length - 1; i > 0; i--) {
+      var j = Math.floor(random() * (i + 1));
+      var t = a[i]; a[i] = a[j]; a[j] = t;
+    }
+    return a;
+  }
+
+  /** Copy a question with its options shuffled and `answer` remapped. */
+  function shuffleQuestion(q, rng) {
+    var indices = q.options.map(function (_, i) { return i; });
+    var order = shuffle(indices, rng);
+    return {
+      question: q.question,
+      explanation: q.explanation,
+      options: order.map(function (i) { return q.options[i]; }),
+      answer: order.indexOf(q.answer)
+    };
+  }
+
+  /** Shuffled copy of the questions, each with shuffled options. */
+  function buildQuiz(questions, rng) {
+    if (!Array.isArray(questions)) return [];
+    return shuffle(questions, rng).map(function (q) { return shuffleQuestion(q, rng); });
+  }
+
+  /** The theme a toggle should switch to. */
+  function nextTheme(current) {
+    return current === 'dark' ? 'light' : 'dark';
+  }
+
+  /** Coerce to a finite number (else `fallback`) and clamp to [min, max]. */
+  function clampNumber(value, min, max, fallback) {
+    var n = Number(value);
+    if (!isFinite(n)) n = fallback;
+    return Math.min(max, Math.max(min, n));
+  }
+
+  /** "min-max kg" text for a bamboo range. */
+  function formatBambooRange(range) {
+    return range.min + '\u2013' + range.max + ' kg';
+  }
+
+  /** Split on whitespace, dropping empty parts. */
+  function parseTags(str) {
+    if (typeof str !== 'string') return [];
+    return str.split(/\s+/).filter(Boolean);
+  }
+
+  /** Rounded percentage clamped to 0..100; 0 when total is not positive. */
+  function progressPercent(done, total) {
+    if (!(total > 0)) return 0;
+    return Math.min(100, Math.max(0, Math.round(done / total * 100)));
+  }
+
+  /** Sentence describing a scoreQuiz() result. */
+  function formatScore(result) {
+    return 'You got ' + result.correct + ' of ' + result.total + ' right (' + result.percent + '%).';
   }
 
   return {
@@ -211,6 +281,15 @@
     pickRandomIndex: pickRandomIndex,
     QUIZ_QUESTIONS: QUIZ_QUESTIONS,
     FACTS: FACTS,
+    shuffle: shuffle,
+    shuffleQuestion: shuffleQuestion,
+    buildQuiz: buildQuiz,
+    nextTheme: nextTheme,
+    clampNumber: clampNumber,
+    formatBambooRange: formatBambooRange,
+    parseTags: parseTags,
+    progressPercent: progressPercent,
+    formatScore: formatScore,
     STORAGE_KEYS: STORAGE_KEYS
   };
 });
